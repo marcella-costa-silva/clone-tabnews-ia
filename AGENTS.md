@@ -17,6 +17,9 @@ npm install
 npm run dev -- --hostname 0.0.0.0 --port 8000   # desenvolvimento em http://localhost:8000
 npm run build                                   # build de produção
 npm start                                       # servir o build
+npm run lint                                    # verificar o código com ESLint
+npm run format                                  # formatar os arquivos com Prettier
+npm run format:check                            # conferir a formatação sem alterar arquivos
 ```
 
 ## Convenções
