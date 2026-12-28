@@ -1,0 +1,14 @@
+services:
+  database:
+    container_name: postgres-dev
+    image: postgres:19.0-alpine
+    env_file:
+      - ../.env.development
+    ports:
+      - "5432:5432"
+    healthcheck:
+      # `-h localhost` ignora o servidor temporário da inicialização da imagem.
+      test: pg_isready -h localhost -U $$POSTGRES_USER -d $$POSTGRES_DB
+      interval: 1s
+      timeout: 5s
+      retries: 30
