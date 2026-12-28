@@ -36,4 +36,8 @@ describe("GET /api/v1/status", () => {
       );
     });
   });
+
+  test("responde sem conferir nada", async () => {
+    await fetch(urlStatus);
+  });
 });
