@@ -3,7 +3,7 @@ import { comConexao } from "../../../../infra/database.js";
 // Conta só as conexões de clientes, sem os processos internos do Postgres.
 const CONSULTA_STATUS = `
   SELECT
-    '0.0' AS version,
+    current_setting('server_version') AS version,
     current_setting('max_connections')::int AS max_connections,
     (
       SELECT count(*)::int
